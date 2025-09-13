@@ -1,13 +1,20 @@
 "use client"
 
 import { useState, useEffect } from 'react'
-import { Button, Input, Modal, DatePicker } from '@fancy-ui-lib/fancy-ui'
+import { Button, Input, Modal, DatePicker } from 'fancy-ui-lib'
 
 interface FormData {
   fullName: string
   email: string
   phone: string
   date: Date | undefined
+}
+
+interface FormErrors {
+  fullName?: string
+  email?: string
+  phone?: string
+  date?: string
 }
 
 export default function AppointmentForm() {
@@ -19,7 +26,7 @@ export default function AppointmentForm() {
     phone: '',
     date: undefined
   })
-  const [errors, setErrors] = useState<Partial<FormData>>({})
+  const [errors, setErrors] = useState<FormErrors>({})
 
   useEffect(() => {
     if (isDark) {
@@ -30,7 +37,7 @@ export default function AppointmentForm() {
   }, [isDark])
 
   const validateForm = (): boolean => {
-    const newErrors: Partial<FormData> = {}
+    const newErrors: FormErrors = {}
 
     if (!formData.fullName.trim()) {
       newErrors.fullName = 'Full name is required'
@@ -47,7 +54,7 @@ export default function AppointmentForm() {
     }
 
     if (!formData.date) {
-      newErrors.date = 'Appointment date is required' as any
+      newErrors.date = 'Appointment date is required'
     }
 
     setErrors(newErrors)
